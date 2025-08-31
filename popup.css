@@ -140,6 +140,40 @@ header h1 {
   gap: 8px;
 }
 
+.notifications {
+  max-height: 100px;
+  overflow-y: auto;
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.notification {
+  padding: 8px 12px;
+  border-left: 4px solid #f56565;
+  background: #fed7d7;
+  color: #742a2a;
+  font-size: 12px;
+  margin-bottom: 1px;
+  animation: slideIn 0.3s ease-out;
+}
+
+.notification.success {
+  border-left-color: #48bb78;
+  background: #c6f6d5;
+  color: #22543d;
+}
+
+.notification.warning {
+  border-left-color: #ed8936;
+  background: #feebc8;
+  color: #744210;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
 .extension-list {
   flex: 1;
   overflow-y: auto;
@@ -152,7 +186,17 @@ header h1 {
   justify-content: space-between;
   padding: 12px;
   border-bottom: 1px solid #f0f0f0;
-  transition: background 0.2s;
+  transition: all 0.2s;
+}
+
+.extension-item.error {
+  border-left: 4px solid #f56565;
+  background: #fef2f2;
+}
+
+.extension-item.processing {
+  opacity: 0.6;
+  pointer-events: none;
 }
 
 .extension-item:hover {

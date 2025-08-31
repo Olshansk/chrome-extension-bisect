@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "description": "Manage and bisect Chrome extensions to identify problematic ones",
   "permissions": [
-    "management"
+    "management",
+    "storage"
   ],
   "action": {
     "default_popup": "popup.html",
