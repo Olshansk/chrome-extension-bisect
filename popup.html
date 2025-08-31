@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extension Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Extension Manager</h1>
+      <div class="stats">
+        <span id="enabledCount">0</span> enabled / <span id="totalCount">0</span> total
+      </div>
+    </header>
+    
+    <div class="controls">
+      <input type="text" id="searchBox" placeholder="Search extensions..." />
+      <div class="bulk-actions">
+        <button id="disableAll" class="btn btn-danger">Disable All</button>
+        <button id="enableAll" class="btn btn-success">Enable All</button>
+        <button id="bisectMode" class="btn btn-primary">Start Bisect</button>
+      </div>
+    </div>
+
+    <div id="bisectPanel" class="bisect-panel hidden">
+      <h3>Bisect Mode</h3>
+      <p>Testing group: <span id="bisectGroup"></span></p>
+      <div class="bisect-actions">
+        <button id="bisectGood" class="btn btn-success">Works Fine</button>
+        <button id="bisectBad" class="btn btn-danger">Still Broken</button>
+        <button id="bisectCancel" class="btn">Cancel</button>
+      </div>
+    </div>
+    
+    <div id="extensionList" class="extension-list">
+      <!-- Extensions will be populated here -->
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
